@@ -1,0 +1,8 @@
+node_modules
+dist
+.git
+.gitignore
+npm-debug.log
+Dockerfile
+docker-compose.yml
+uploads  # 如果你有存图片的目录
