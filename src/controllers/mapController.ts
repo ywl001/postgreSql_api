@@ -429,6 +429,29 @@ export async function getPosition(req: Request, res: Response) {
   };
 }
 
+export async function getZhianPosition(req: Request, res: Response) {
+  const { name } = req.params;
+  if (!name) {
+    return res.status(400).json({ success: false, message: "缺少名称参数" });
+  }
+
+  const markQuery = `
+    SELECT  id,name, ST_AsGeoJSON(geom) AS geojson, ST_GeometryType(geom) AS geom_type, 'zhian' as table_name
+    FROM zhian
+    WHERE name LIKE '%' || $1 || '%'
+  `;
+
+  let result = await pool.query(markQuery, [name]);
+  console.log(result.rows)
+  const markResults = (result.rows as any[]).map(r => {
+    const { geojson, ...rest } = r;
+    return { ...rest, shape: geoJsonToShape(r.geojson) };
+  });
+
+  return markResults
+}
+
+
 export async function getBuildingIdsByNames(req: Request, res: Response) {
   const { names } = req.body;
   if (!Array.isArray(names) || names.length === 0) {
@@ -518,7 +541,6 @@ export async function getTownByName(req: Request, res: Response) {
   res.json(town)
 }
 
-
 export async function getSymbols(req: Request, res: Response) {
   const { category } = req.query;
   console.log(category)
@@ -526,6 +548,28 @@ export async function getSymbols(req: Request, res: Response) {
     'SELECT * from symbol',
   );
   return rows
+}
+
+export async function getZhianStatus(req: Request, res: Response) {
+
+  const { ids } = req.body; // [1,2,3...]
+
+  if (!ids || ids.length === 0) {
+    return [];
+  }
+
+  const sql = `
+    SELECT DISTINCT ON (zhian_id)
+      zhian_id,
+      problem
+    FROM zhian_inspection
+    WHERE zhian_id = ANY($1)
+    ORDER BY zhian_id, create_time DESC
+  `;
+
+  const { rows } = await pool.query(sql, [ids]);
+
+  return rows;
 }
 
 

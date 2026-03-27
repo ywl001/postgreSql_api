@@ -8,7 +8,7 @@ import {
 import { getFamilyPeoples } from "./controllers/familyController";
 import { importPeoples } from "./controllers/importPeopleController";
 import { login, register } from "./controllers/loginController";
-import { getBuildingIdsByNames, getFeaturesInExtent, getPeoplePosition, getPosition, getSymbols, getTownByName, getTownByPoint } from "./controllers/mapController";
+import { getBuildingIdsByNames, getFeaturesInExtent, getPeoplePosition, getPosition, getSymbols, getTownByName, getTownByPoint, getZhianPosition, getZhianStatus } from "./controllers/mapController";
 import { getChildren, getHomePeoples, getParents, getPeopleFocusData, getPeopleRelative, getRelationPeople, getUserFocusPeople, searchPeople } from "./controllers/peopleController";
 import { handleRequest } from "./utils/response";
 import { getRelatedImages, upload, uploadFiles } from "./controllers/imageController";
@@ -50,9 +50,12 @@ router.post("/people/search", handleRequest(searchPeople));
 
 router.post("/people/building/import", importPeoples);
 
+
+router.post('/map/zhian_inspection', handleRequest(getZhianStatus))
 router.get('/map/:layer/:minx/:miny/:maxx/:maxy', handleRequest(getFeaturesInExtent))
 router.get('/map/position/people/:id', handleRequest(getPeoplePosition))
 router.get('/map/position/:name', handleRequest(getPosition))
+router.get('/map/position_zhian/:name', handleRequest(getZhianPosition))
 router.get('/map/town_villages/:lng/:lat', handleRequest(getTownByPoint))
 router.get('/map/town/:name', getTownByName)
 
