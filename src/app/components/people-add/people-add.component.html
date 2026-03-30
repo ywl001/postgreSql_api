@@ -1,0 +1,62 @@
+<div class="flex flex-col h-full p-4" [formGroup]="form">
+  @if (!selectPeople) {
+    <app-people-select
+      #selectPeopleComponent
+      (selectedPeople)="onSelectPeople($event)"
+    >
+    </app-people-select>
+  }
+
+  @if (selectPeople) {
+    <div>
+      <p>已选择人员 {{ selectPeople.name }}</p>
+      <p>身份证号：{{ selectPeople.pid }}</p>
+    </div>
+  }
+
+  @if (selectPeople && tableName === "mark") {
+    <div class="input_container">
+      <mat-form-field>
+        <mat-label>所属部门</mat-label>
+        <input matInput formControlName="department" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>职务</mat-label>
+        <input matInput formControlName="title" />
+      </mat-form-field>
+
+      <mat-checkbox formControlName="is_manager">负责人</mat-checkbox>
+    </div>
+  }
+
+  @if (selectPeople && (tableName === "police_room" || tableName === "zhian")) {
+    <div class="flex flex-col gap-4">
+      <mat-form-field>
+        <mat-label>职务</mat-label>
+        <input matInput formControlName="title" />
+      </mat-form-field>
+    </div>
+  }
+
+  @if (selectPeople && tableName === "building") {
+    <div class="flex flex-col gap-4">
+      <mat-form-field>
+        <mat-label>单元-房间号码</mat-label>
+        <input matInput formControlName="room_number" />
+        @if (form.get("room_number")?.hasError("invalidRoomNumber")) {
+          <mat-error> 房间号码格式不正确，应形如 “1-101” 或 “2-305” </mat-error>
+        }
+      </mat-form-field>
+    </div>
+  }
+
+  @if (selectPeople) {
+    <div class="flex justify-end gap-2 mt-4">
+      <button mat-raised-button color="accent" mat-dialog-close>取消</button>
+      <button mat-raised-button color="primary" (click)="onSubmit()">
+        提交
+      </button>
+    </div>
+  }
+</div>

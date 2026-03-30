@@ -1,0 +1,10 @@
+.root {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+
+  .editor{
+    flex:1;
+    margin-top: 20px;
+  }
+}

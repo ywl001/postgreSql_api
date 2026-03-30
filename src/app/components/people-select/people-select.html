@@ -1,0 +1,17 @@
+<div class="root">
+    <div class="message">{{message}}</div>
+    @if(isShowPeoples){
+    <div class="peoples">
+        @for (item of queryPeoples; track $index) {
+        <app-people-item [data]="item" (selectPeople)="onSelectPeople($event)"></app-people-item>
+        }
+    </div>
+    }
+    @if(isShowAddPeople){
+    <app-add-new-people [data]="newPeople" (cancelAddNew)="onCancelAddNew()"
+        (newPeople)="onSelectPeople($event)"></app-add-new-people>
+    }
+    @if(isShowQuery){
+    <app-query-people (searchData)="onSearch($event)"></app-query-people>
+    }
+</div>

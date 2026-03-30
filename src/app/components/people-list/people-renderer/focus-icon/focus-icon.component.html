@@ -1,0 +1,10 @@
+<div class="root">
+    @for (item of focusInfos; track $index) {
+        <img class="icon" [src]="getIcon(item.type)" 
+        (click)="handleClick(item)"
+        matTooltip="{{item.remark}}"
+        (mouseenter)="onMouseEnter(item)"
+        (mouseleave)="onMouseLeave(item)"
+        />
+    }
+</div>

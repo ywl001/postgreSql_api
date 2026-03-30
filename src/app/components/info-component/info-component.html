@@ -1,0 +1,55 @@
+<div class="w-[300px] flex-col">
+  <!-- 标题区域 -->
+  <div class="flex items-end justify-start p-2.5">
+    <div class="text-2xl font-bold">
+      {{ data.attributes.name }}
+    </div>
+
+    @if (data.attributes.tel) {
+      <div class="ml-2.5 text-sm text-gray-600">
+        {{ data.attributes.tel }}
+      </div>
+    }
+
+    @if (data.attributes.resident_count) {
+      <div class="ml-2.5 text-sm text-gray-600">
+        居民数：{{ data.attributes.resident_count }}
+      </div>
+    }
+  </div>
+
+  <!-- 图片区域 -->
+  @if (images().length) {
+    <div class="flex flex-row w-[300px] overflow-x-auto overflow-y-hidden snap-x snap-mandatory">
+      
+      @for (img of images(); track $index) {
+        <div
+          class="relative flex-shrink-0 w-[300px] h-[200px] snap-start"
+          (click)="onPreview($index)"
+        >
+          <img
+            class="w-full h-full object-cover block"
+            [src]="img.thumb_url"
+            alt="图片"
+          />
+
+          @if (img.image_type === 'pano') {
+            <img
+              src="assets/img/pano.svg"
+              class="absolute top-1/2 left-1/2 w-20 h-20 -translate-x-1/2 -translate-y-1/2 pointer-events-none bg-black/40 rounded-full p-1.5"
+              alt="全景"
+            />
+          }
+        </div>
+      }
+
+    </div>
+  }
+
+  <!-- 文本区域 -->
+  @if (data.attributes.summary) {
+    <div class="w-full max-h-[100px] overflow-y-auto">
+      <p>{{ data.attributes.summary }}</p>
+    </div>
+  }
+</div>

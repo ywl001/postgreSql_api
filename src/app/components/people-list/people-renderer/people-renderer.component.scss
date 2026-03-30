@@ -1,0 +1,70 @@
+.root {
+    width: 350px;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    padding: 3px;
+    border: 1px solid gray;
+    position: relative;
+    // background-color: aquamarine;
+    // overflow: hidden;
+
+    .info{
+        display: flex;
+        position: relative;
+        .image-container {
+            height: 100px;
+            width: 80px;
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-y: hidden;
+    
+            img {
+                height: 100px;
+                object-fit: cover;
+                max-width: 100%;
+                // background: url('../../assets/img/noPhoto.png') no-repeat center;
+            }
+        }
+    
+        .content {
+            flex: 1;
+            min-height: 100%;
+            // background-color: azure;
+            padding: 5px;
+
+            p{
+                margin:5px 0;
+                padding: 0;
+                // background-color: aquamarine;
+            }
+
+            span{
+                margin-right: 10px;
+            }
+    
+            .pname {
+                font-size: 20px;
+                margin-right: 5px;
+            }
+            background-color: antiquewhite;
+
+            &:hover{
+                background-color:rgb(228, 221, 213)
+            }
+        }
+
+        .focus-icon{
+            position:absolute;
+            left: 3px;
+            bottom: 0px;
+            
+        }
+    }
+   
+}
+
+.selected {
+    border: 3px solid red !important;
+    // transform: scale(1.1);
+}

@@ -1,0 +1,38 @@
+<div class="root">
+    <mat-form-field class="keyword" appearance="outline">
+      <mat-label>{{label}}</mat-label>
+      <input matInput autocomplete="off" [formControl] = keywordControl [matAutocomplete]="autoHistory"/>
+  
+      <mat-autocomplete #autoHistory="matAutocomplete" >
+        @if(historys.length > 0){
+          <mat-option (click)="onClearAllHistory()">
+            <div class="history-item clear-all">
+              清除所有历史记录
+            </div>
+          </mat-option>
+        }
+        @for (option of historys; track option) {
+          <mat-option [value]="option">
+            <div class="history-item">
+              <div class="history-text">{{option}}</div>
+              <mat-icon style="margin-left: 10px;"
+              [svgIcon]="iconClear2" matTooltip="删除" (click)="onRemoveHistoryItme(option,$event)"></mat-icon>
+            </div>
+          </mat-option>
+        }
+      </mat-autocomplete>
+  
+      <mat-icon [svgIcon]="iconSearchType" matPrefix [matTooltip]="iconSearchTip" (click)=onclickBtnSearchType()></mat-icon>
+  
+      @if (isShowBtnVoice) {
+        <mat-icon [svgIcon]="iconVoice" matSuffix matTooltip="同音搜索"
+        (click)=onclickIconVoice()></mat-icon>
+      }
+  
+      @if (isShowBtnClear) {
+        <mat-icon [svgIcon]="iconClear" matSuffix matTooltip="清除"
+        (mouseenter)="onOverBtnClear()" (mouseleave)="onOutBtnClear()" (click)=onclickBtnClear()></mat-icon>
+      }
+    </mat-form-field>
+    <div class="btn_search" (click) = onSumbit()></div>
+  </div>

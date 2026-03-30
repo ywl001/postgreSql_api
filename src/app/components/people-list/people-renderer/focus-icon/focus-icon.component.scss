@@ -1,0 +1,13 @@
+.root{
+    display: flex;
+    .icon{
+        width: 20px;
+        height: 20px;
+        margin-right: 2px;
+        // transition: border 0.1s; /* 平滑过渡效果 */
+        cursor: pointer;
+        &:hover {
+            border: 2px solid red; /* 鼠标悬停时添加红色边框 */
+        }
+    }
+}

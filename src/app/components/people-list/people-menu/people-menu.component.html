@@ -1,0 +1,11 @@
+<div class="root">
+  <app-icon-button src="edit.png" hoverSrc="edit_over.png" width="35px" height="35px"
+    (click)="onEdit()"></app-icon-button>
+  <app-icon-button src="upload.png" hoverSrc="upload_over.png" width="35px" height="35px"
+    (click)="fileInput.click()"></app-icon-button>
+
+  <app-icon-button src="del.png" hoverSrc="del_over.png" width="35px" height="35px"
+    (click)="delPeople()"></app-icon-button>
+  
+</div>
+<input type="file" #fileInput multiple (change)="onUpload($event)" accept=".jpg,.jpeg,.png" hidden />

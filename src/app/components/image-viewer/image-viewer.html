@@ -1,0 +1,31 @@
+@if(show){
+<div class="root">
+  @if(!isPano){
+  <div class="image-container">
+    <img
+      #image
+      [src]="images[imageIndex]['image_url']"
+      class="image"
+    />
+  </div>
+  } 
+  
+  @if(isPano){
+  <div #container class="pano-container"></div>
+  }
+
+  <div class="top-toolbar">
+    <button class="btn" (click)="onDel()">🗑</button>
+    <button class="btn" (click)="onClose()">✖</button>
+  </div>
+
+  @if (isShowLeft) {
+  <button class="nav-btn left" (click)="prev()">←</button>
+  } 
+  
+  @if (isShowRight) {
+  <button class="nav-btn right" (click)="next()">→</button>
+  } 
+  
+</div>
+}

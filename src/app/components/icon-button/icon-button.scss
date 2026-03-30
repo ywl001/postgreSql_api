@@ -1,0 +1,19 @@
+.icon-button {
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    cursor: pointer;
+    vertical-align: middle;
+  
+  
+    /* 防止被选中 */
+    user-select: none;
+  
+    /* hover 反馈（可选） */
+    &:hover {
+      opacity: 0.9;
+      background-color: antiquewhite;
+    }
+  }
+  

@@ -1,0 +1,95 @@
+<form [formGroup]="form" class="root">
+  <div class="input_container" formGroupName="people">
+    <mat-form-field appearance="outline">
+      <mat-label>姓名:</mat-label>
+      <input matInput formControlName="name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>身份证号</mat-label>
+      <input matInput formControlName="pid" />
+      @if (
+        form.get("people.pid")?.hasError("invalid") &&
+        form.get("people.pid")?.touched
+      ) {
+        <mat-error>身份证号码不合法</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>电话号码</mat-label>
+      <mat-chip-grid #chipList aria-label="电话号码列表">
+        @for (item of form.get("people.tel")?.value; track $index) {
+          <mat-chip-row removable="true" (removed)="removeTel(item)">
+            {{ item }}
+            <button matChipRemove>✕</button>
+          </mat-chip-row>
+        }
+        <input
+          placeholder="输入手机号后按回车"
+          [matChipInputFor]="chipList"
+          [matChipInputSeparatorKeyCodes]="[13, 188]"
+          (matChipInputTokenEnd)="addTel($event)"
+        />
+      </mat-chip-grid>
+
+      @if (form.get("people.tel")?.hasError("invalid")) {
+        <mat-error> 电话号码格式错误 </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>现住址:</mat-label>
+      <input matInput formControlName="address" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>民族:</mat-label>
+      <input matInput formControlName="nation" />
+    </mat-form-field>
+
+    @if (!data.relation_table) {
+      <mat-checkbox formControlName="is_dead">已经死亡</mat-checkbox>
+    }
+  </div>
+
+  @if (data.relation_table === "people_mark") {
+    <div class="input_container" formGroupName="people_mark">
+      <mat-form-field appearance="outline">
+        <mat-label>所属部门</mat-label>
+        <input matInput formControlName="department" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>职务</mat-label>
+        <input matInput formControlName="title" />
+      </mat-form-field>
+
+      <mat-checkbox formControlName="is_manager">负责人</mat-checkbox>
+    </div>
+  }
+  @if (data.relation_table === "people_building") {
+    <div class="input_container" formGroupName="people_building">
+      <mat-form-field appearance="outline">
+        <mat-label>单元-房间号码</mat-label>
+        <input matInput formControlName="room_number" />
+        @if (form.get("room_number")?.hasError("invalidRoomNumber")) {
+          <mat-error> 房间号码格式不正确，应形如 “1-101” </mat-error>
+        }
+      </mat-form-field>
+    </div>
+  }
+
+  <div mat-dialog-actions align="end" class="btn-container">
+    <button mat-stroked-button mat-dialog-close>取消</button>
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      [disabled]="form.invalid"
+      (click)="onSubmit()"
+    >
+      确定
+    </button>
+  </div>
+</form>

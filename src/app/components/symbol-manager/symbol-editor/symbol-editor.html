@@ -1,0 +1,27 @@
+<div class="editor">
+  <div class="row1">
+    <!-- 隐藏 file input -->
+    <input #fileInput type="file" style="display:none" (change)="onFileSelected($event)" />
+
+    <!-- 点击占位符触发 file input -->
+    <div class="image-placeholder" (click)="triggerFileInput(fileInput)">
+      @if(form.url) {
+        <img [src]="form.url" class="preview" />
+      } @else {
+        <div class="placeholder">上传图片</div>
+      }
+    </div>
+
+    <input
+      class="name-input"
+      placeholder="请输入名称"
+      [(ngModel)]="form.name"
+    />
+
+    @if(item?.id){
+      <button class="reset-btn" (click)="onReset()">重置</button>
+      <button class="reset-btn" (click)="onDelete()">删除</button>
+    }
+    <button class="save-btn" (click)="submit()">提交</button>
+  </div>
+</div>

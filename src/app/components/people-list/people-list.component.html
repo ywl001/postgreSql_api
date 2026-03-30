@@ -1,0 +1,53 @@
+<div class="container">
+    <!-- 顶部工具栏（仅在多选模式显示） -->
+     <!-- @if(multiSelectMode){
+        <div class="toolbar">
+            <mat-checkbox [(ngModel)]="allSelected" (change)="toggleSelectAll()">
+              全选
+            </mat-checkbox>
+        
+            <button
+              mat-raised-button
+              color="warn"
+              [disabled]="!selectedCount"
+              (click)="deleteSelected()"
+            >
+              删除已选（{{ selectedCount }}）
+            </button>
+        
+            <button mat-stroked-button (click)="exitMultiSelect()">取消</button>
+          </div>
+     } -->
+    
+  
+    <!-- 列表 -->
+    <!-- <cdk-virtual-scroll-viewport appendOnly itemSize="108" class="viewport">
+      <div
+        *cdkVirtualFor="let people of peoples; trackBy: trackById"
+        class="row"
+        (mousedown)="onPressStart(people)"
+        (mouseup)="onPressEnd()"
+        (mouseleave)="onPressEnd()"
+        (touchstart)="onPressStart(people)"
+        (touchend)="onPressEnd()"
+      > -->
+
+      <cdk-virtual-scroll-viewport appendOnly itemSize="108" class="viewport">
+        <div
+          *cdkVirtualFor="let people of peoples; trackBy: trackById"
+          class="row"
+        >
+      <!-- @if(multiSelectMode){
+          <mat-checkbox
+            [(ngModel)]="people.selected"
+            (change)="onSelectChange()"
+          ></mat-checkbox>
+      } -->
+  
+        <app-people-renderer
+          [data]="people"
+        ></app-people-renderer>
+      </div>
+    </cdk-virtual-scroll-viewport>
+  </div>
+  

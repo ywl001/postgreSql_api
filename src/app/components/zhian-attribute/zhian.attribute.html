@@ -1,0 +1,77 @@
+<h1 mat-dialog-title style="margin-left: 30px;">{{ form.get('name')?.value || '添加单位或场所' }}</h1>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="w-full">
+    <div mat-dialog-content class="flex flex-col gap-4">
+        <!-- 名称 -->
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>名称:</mat-label>
+            <input matInput formControlName="name" required />
+            @if(form.get('name')?.hasError('required')){
+            <mat-error>
+                名称为必填项
+            </mat-error>
+            }
+        </mat-form-field>
+
+        <!-- 联系电话 -->
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>联系电话:</mat-label>
+            <input matInput formControlName="tel" />
+        </mat-form-field>
+
+        <!-- 描述 -->
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>简介：</mat-label>
+            <textarea matInput cdkTextareaAutosize formControlName="summary"></textarea>
+        </mat-form-field>
+
+
+        <mat-label class="mb-2 block">类别</mat-label>
+
+        <mat-selection-list formControlName="category">
+            @for (icon of icons; track $index) {
+            <mat-list-option [value]="icon.name">
+                <div class="flex items-center gap-2">
+                    <img alt="" [src]="icon.icon" class="h-[25px]" />
+                    <span>{{ icon.name }}</span>
+                </div>
+            </mat-list-option>
+            }
+        </mat-selection-list>
+
+
+
+        <!-- 图标大小设置 -->
+        @if (selectedIcon) {
+        <mat-label class="mb-2 block">图标大小</mat-label>
+        <div class="flex items-center gap-6 mt-2">
+            <!-- 图标 -->
+            <div class="flex items-center justify-center w-[120px] bg-gray-100 rounded">
+                <img [src]="selectedIcon!" [style.width.px]="form.get('symbol_size')?.value * 1.5"
+                    [style.height.px]="form.get('symbol_size')?.value * 1.5" class="transition-all duration-200" />
+            </div>
+
+            <!-- slider -->
+            <div class="flex items-center gap-4 flex-1">
+                <mat-slider min="10" max="80" step="2" class="flex-1">
+                    <input matSliderThumb formControlName="symbol_size" />
+                </mat-slider>
+                <!-- 数值显示 -->
+                <div class="w-[50px] text-sm text-gray-600 text-right">
+                    {{ form.get('symbol_size')?.value }} px
+                </div>
+            </div>
+        </div>
+        }
+
+
+
+    </div>
+
+    <div mat-dialog-actions class="btn-container">
+        <button mat-button mat-dialog-close>取消</button>
+        <button mat-button color="primary" cdkFocusInitial type="submit" [disabled]="form.invalid">
+            确定
+        </button>
+    </div>
+</form>

@@ -1,0 +1,46 @@
+<div class="root" [formGroup]="form">
+    <mat-form-field>
+        <mat-label>人员姓名</mat-label>
+        <input matInput formControlName="name" /> @if (form.get("name")?.hasError("required") && form.get("name")?.touched) {
+        <mat-error>姓名为必填项</mat-error>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>身份证号</mat-label>
+        <input matInput formControlName="pid" /> @if (isShowRandomIcon) {
+        <mat-icon svgIcon="random" matSuffix matTooltip="清除" (click)="onRandomPid()"></mat-icon>
+        } @if (form.get("pid")?.hasError("invalidPid") && form.get("pid")?.touched) {
+        <mat-error>身份证号码不合法</mat-error>
+        }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>电话号码</mat-label>
+        <mat-chip-grid #chipList aria-label="电话号码列表">
+          @for (item of form.get("people.tel")?.value; track $index) {
+            <mat-chip-row removable="true" (removed)="removeTel(item)">
+              {{ item }}
+              <button matChipRemove>✕</button>
+            </mat-chip-row>
+          }
+          <input
+            placeholder="输入手机号后按回车"
+            [matChipInputFor]="chipList"
+            [matChipInputSeparatorKeyCodes]="[13, 188]"
+            (matChipInputTokenEnd)="addTel($event)"
+          />
+        </mat-chip-grid>
+  
+        @if (form.get("people.tel")?.hasError("invalid")) {
+          <mat-error> 电话号码格式错误 </mat-error>
+        }
+      </mat-form-field>
+
+    <mat-checkbox formControlName="is_dead">已经死亡</mat-checkbox>
+
+    <div class="btn-container">
+        <button mat-raised-button color="accent" (click)="onCancel()">取消</button>
+        <button mat-raised-button color="primary" (click)="onSubmit()">提交</button>
+    </div>
+</div>

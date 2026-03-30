@@ -1,0 +1,13 @@
+<div class="root">
+    <mat-form-field class="keyword" appearance="outline">
+        <mat-label>{{label}}</mat-label>
+        <input matInput autocomplete="off" [(ngModel)]=keyword />
+        @if(isShowBtnVoice){
+        <mat-icon [svgIcon]="iconVoice" matSuffix matTooltip="同音搜索" (click)=onclickIconVoice()></mat-icon>
+        }
+        @if(isShowBtnClear){
+        <mat-icon [svgIcon]="iconClear" matSuffix matTooltip="清除" (click)=onclickBtnClear()></mat-icon>
+        }
+    </mat-form-field>
+    <div class="btn-search" (click)=onSumbit()></div>
+</div>

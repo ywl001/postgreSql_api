@@ -1,0 +1,18 @@
+<!-- <div class="root" #root [ngStyle]="{ top: y + 'px', left: x + 'px' }"> -->
+<div class="root" #root [ngStyle]="{
+    transform: 'translate(' + x + 'px, ' + y + 'px)'
+  }">
+  <canvas #bgCanvas></canvas>
+  <div #mainContainer class="main-container">
+    <!-- @if(isShowTitle){
+      <div class="title-container">
+        <div class="title">{{ title }}</div>
+      </div>
+    } -->
+    
+    <div #contentContainer class="content"></div>
+    @if(isShowBtnClose){
+      <div class="btn-close" (click)="onClose()" ></div>
+    }
+  </div>
+</div>

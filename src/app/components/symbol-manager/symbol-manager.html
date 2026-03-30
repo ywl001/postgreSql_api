@@ -1,0 +1,9 @@
+<div class="root">
+  <div mat-dialog-title>图标管理</div>
+  <div mat-dialog-content class="symbol-grid">
+    <app-symbol-grid [items]="items" (edit)="onSelectSymbol($event)"> </app-symbol-grid>
+  </div>
+  <div class="editor">
+    <app-symbol-editor [item]="editingItem" (save)="onSave($event)" (reset)="onReset()" (del)="onDelete()"></app-symbol-editor>
+  </div>
+</div>

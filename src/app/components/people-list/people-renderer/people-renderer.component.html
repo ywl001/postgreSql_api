@@ -1,0 +1,67 @@
+<div
+  #root
+  class="root"
+  [class.selected]="selected"
+  [style.backgroundColor]="selectedBg"
+  (click)="onRootClick()"
+>
+  <div class="info">
+    <div class="image-container">
+      @for (image of photos; track $index; let i = $index) {
+        <img
+          [src]="image.thumb_url"
+          (error)="onError($event)"
+          (click)="clickPhoto(i)"
+        />
+      }
+    </div>
+    <div class="content">
+      <p>
+        <span class="pname">{{ data.name }}</span>
+        <span>{{ data.sex }}</span> {{ data.pid }}
+      </p>
+      <p>
+        @if (data.tel?.length) {
+          <span>
+            <span
+            >
+              {{ data.tel?.join(", ") }}
+            </span>
+          </span>
+        }
+        @if (data.room_number) {
+          <span>{{ data.room_number }}</span>
+        }
+
+        @if (data.relation) {
+          <span>{{ data.relation }}</span>
+        }
+      </p>
+      <p>
+        @if (data.station) {
+          <span>{{ data.station }}</span>
+        }
+        @if (data.address) {
+          <span>{{ data.address }}</span>
+        }
+
+        @if (data.department) {
+          <span>{{ data.department }}</span>
+        }
+        @if (data.title) {
+          <span>{{ data.title }}</span>
+        }
+      </p>
+      @if (data.work_place) {
+        <p>{{ data.work_place }}</p>
+      }
+    </div>
+    @if(focusInfo && isLogin){
+      <app-focus-icon class="focus-icon" [focusInfos]="focusInfo"></app-focus-icon>
+    }
+  </div>
+
+  @if (selected) {
+    <app-people-menu class="menu" [data]="data"></app-people-menu>
+  }
+</div>

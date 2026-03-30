@@ -8,7 +8,11 @@
   "projects": {
     "zhian": {
       "projectType": "application",
-      "schematics": {},
+      "schematics": {
+        "@schematics/angular:component": {
+          "skipTests": true
+        }
+      },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -19,13 +23,20 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
+              "src/favicon.ico",
+              "src/assets",
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "node_modules/@arcgis/core/assets",
+                "output": "assets/arcgis"
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/material-theme.scss",
+              "src/styles.css",
+              "./node_modules/toastr/build/toastr.css",
+              "node_modules/@arcgis/core/assets/esri/themes/light/main.css",
+              "node_modules/pannellum/build/pannellum.css"
             ]
           },
           "configurations": {
@@ -59,7 +70,8 @@
               "buildTarget": "zhian:build:production"
             },
             "development": {
-              "buildTarget": "zhian:build:development"
+              "buildTarget": "zhian:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

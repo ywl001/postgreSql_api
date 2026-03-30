@@ -1,0 +1,19 @@
+$button_width: 60px;
+
+
+.people-panel {
+    position: absolute;
+    top: 0;
+    right: 0 + $button_width;
+    width: 358px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.2);
+    transform: translateX(calc(100% + 60px)); // ✅ 用 calc()
+    transition: transform 0.4s ease;
+    z-index: 10;
+  
+    &.open {
+      transform: translateX(0);
+    }
+  }

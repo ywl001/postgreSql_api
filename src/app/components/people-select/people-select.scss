@@ -1,0 +1,31 @@
+.root {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color:white;
+
+
+    .message {
+        font-size: 2em;
+        /* 标题字体大小 */
+        color: #333;
+        /* 标题颜色 */
+        text-align: center;
+        /* 标题文本居中 */
+        margin-top: 10px;
+        padding-bottom: 20px;
+        margin-bottom: 10px;
+        line-height: 2em;
+
+        border-bottom: dashed 1px ;
+        /* 标题上方边距 */
+    }
+
+    .peoples {
+        width: 100%;;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+}
